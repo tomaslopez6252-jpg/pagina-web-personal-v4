@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agencia Flow — Marketing digital sin vueltas</title>
+<meta name="description" content="Agencia de marketing digital y diseño de marca. Estrategia, contenido y resultados medibles para pymes y marcas en crecimiento.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230a0a0a%22/><text x=%2250%25%22 y=%2262%25%22 font-size=%2260%22 fill=%22%23ed6937%22 text-anchor=%22middle%22 font-family=%22Arial%22>F</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/effects.css">
+<noscript><style>#flowLoader{display:none!important} .lr-inner,.wr-word{opacity:1!important;transform:none!important}</style></noscript>
+<script type="importmap">
+{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<div id="flowLoader">
+  <div class="loader-center">
+    <div class="loader-brand">FLOW<span class="dot">.</span></div>
+    <p class="loader-tag">Marcas que se hacen ver</p>
+  </div>
+  <div class="loader-progress">
+    <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
+    <div class="loader-meta"><span>Cargando</span><span class="loader-count" id="loaderCount">000</span></div>
+  </div>
+</div>
+
+<div id="cursor"></div>
+<div id="cursorRing"></div>
+
+<div class="theme-toggle-wrap">
+  <label class="theme-switch" aria-label="Cambiar entre modo día y modo noche">
+    <input type="checkbox" id="themeToggle">
+    <span class="theme-slider"></span>
+  </label>
+</div>
+
+
+<nav>
+  <a href="index.html" class="nav-logo">FLOW<span class="dot">.</span></a>
+  <div style="display:flex; align-items:center; gap:10px;">
+    <button class="menu-trigger" id="menuTrigger" aria-label="Abrir menú"><span class="bars"><span></span><span></span><span></span></span>Menú</button>
+    <a href="#" class="nav-cta" data-open-modal="1">Empezar proyecto</a>
+  </div>
+</nav>
+
+<div id="navOverlay" aria-hidden="true">
+  <div class="navov-top">
+    <div class="navov-brand">FLOW<span class="dot">.</span></div>
+    <button class="navov-close" id="navovClose">✕ Cerrar</button>
+  </div>
+  <nav class="navov-nav" aria-label="Navegación completa">
+    <ul>
+      <li><a href="index.html" class="navov-item active"><span class="idx">01</span><span class="lbl">Inicio</span></a></li>
+      <li><a href="servicios.html" class="navov-item"><span class="idx">02</span><span class="lbl">Servicios</span></a></li>
+      <li><a href="precios.html" class="navov-item"><span class="idx">03</span><span class="lbl">Precios</span></a></li>
+      <li><a href="procesos.html" class="navov-item"><span class="idx">04</span><span class="lbl">Proceso</span></a></li>
+      <li><a href="resultados.html" class="navov-item"><span class="idx">05</span><span class="lbl">Resultados</span></a></li>
+      <li><a href="faq.html" class="navov-item"><span class="idx">06</span><span class="lbl">FAQ</span></a></li>
+      <li><button class="navov-item" data-open-modal="1"><span class="idx">07</span><span class="lbl">Contacto</span></button></li>
+    </ul>
+  </nav>
+  <div class="navov-bottom">
+    <span>100% remoto · toda Latinoamérica</span>
+    <button data-open-modal="1">Empezar proyecto →</button>
+  </div>
+</div>
+
+<div id="flowModalBackdrop">
+  <div class="flow-modal-panel" role="dialog" aria-modal="true" aria-labelledby="flowModalHeading">
+    <button class="flow-modal-close" data-close-modal="1" aria-label="Cerrar">✕</button>
+    <div id="flowModalFormWrap" class="flow-modal-form-wrap">
+      <div class="flow-modal-eyebrow"><span class="dot"></span>Arrancar un proyecto</div>
+      <h2 class="flow-modal-h2" id="flowModalHeading">Contanos qué necesitás.</h2>
+      <form class="flow-modal-form" id="flowRequestForm">
+        <div class="flow-field">
+          <label for="fName">Nombre</label>
+          <input id="fName" type="text" required placeholder="Tu nombre">
+        </div>
+        <div class="flow-field">
+          <label for="fEmail">Email</label>
+          <input id="fEmail" type="email" required placeholder="vos@tumarca.com">
+        </div>
+        <div class="flow-field">
+          <label for="fMsg">Proyecto</label>
+          <textarea id="fMsg" rows="4" required placeholder="Contanos un poco sobre tu marca, el objetivo y los tiempos que manejás."></textarea>
+        </div>
+        <div class="flow-modal-bottom">
+          <span class="flow-modal-note">Respondemos en menos de 48hs.</span>
+          <button type="submit" class="cta-btn" id="flowSubmitBtn" style="border:none; background:var(--accent); color:#fff;">Enviar mensaje →</button>
+        </div>
+      </form>
+    </div>
+    <div class="flow-modal-success" id="flowModalSuccess">
+      <div class="success-badge">F</div>
+      <h2 class="flow-modal-h2" style="margin:0;">¡Listo, lo recibimos!</h2>
+      <p>Gracias por escribirnos — te contestamos en menos de 48hs. Si es urgente, escribinos directo a <a href="mailto:hola@agenciaflow.com" style="color:var(--accent)">hola@agenciaflow.com</a>.</p>
+      <button class="cta-btn" data-close-modal="1" style="border:none; background:var(--ink); color:var(--paper);">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<div class="pill-nav-wrap">
+<nav class="pill-nav" aria-label="Navegación principal">
+  <a href="index.html" class="pill-link active"><span class="pill-icon" aria-hidden="true">✦</span><span class="pill-label">Inicio</span></a>
+  <a href="servicios.html" class="pill-link"><span class="pill-icon" aria-hidden="true">✳</span><span class="pill-label">Servicios</span></a>
+  <a href="precios.html" class="pill-link"><span class="pill-icon" aria-hidden="true">＋</span><span class="pill-label">Precios</span></a>
+  <a href="procesos.html" class="pill-link"><span class="pill-icon" aria-hidden="true">→</span><span class="pill-label">Proceso</span></a>
+  <a href="resultados.html" class="pill-link"><span class="pill-icon" aria-hidden="true">▲</span><span class="pill-label">Resultados</span></a>
+  <a href="faq.html" class="pill-link"><span class="pill-icon" aria-hidden="true">?</span><span class="pill-label">FAQ</span></a>
+  <a href="soporte.html" class="pill-link"><span class="pill-icon" aria-hidden="true">✆</span><span class="pill-label">Soporte</span></a>
+</nav>
+</div>
+
+
+<section class="hero-v2">
+  <div class="hero-v2-pattern" aria-hidden="true"></div>
+  <div class="hero-v2-copy">
+    <span class="hero-v2-tag">100% remoto · toda Latinoamérica</span>
+    <h1 class="hero-v2-title hero-title-manual">
+      <span class="lr-wrap"><span class="lr-inner" style="transition-delay:200ms">MARCAS QUE</span></span><br>
+      <span class="lr-wrap"><span class="lr-inner" style="transition-delay:320ms">SE HACEN <span class="hl-orange">VER</span><span class="hl-lime">.</span></span></span>
+    </h1>
+    <p class="hero-v2-desc">Somos una agencia de marketing digital y diseño. Trabajamos con pymes y marcas de toda Latinoamérica que quieren crecer con estrategia, no a los tiros.</p>
+    <div class="hero-v2-actions">
+      <a href="#" class="hero-v2-cta" data-open-modal="1">Charlemos del proyecto →</a>
+      <a href="servicios.html" class="hero-v2-ghost">Ver servicios</a>
+    </div>
+    <div class="hero-v2-stats">
+      <div>
+        <div class="hero-v2-stat-num"><span data-count="40" data-suffix="+">0</span></div>
+        <div class="hero-v2-stat-label">Marcas atendidas</div>
+      </div>
+      <div>
+        <div class="hero-v2-stat-num"><span data-count="120" data-suffix="+">0</span></div>
+        <div class="hero-v2-stat-label">Proyectos entregados</div>
+      </div>
+      <div>
+        <div class="hero-v2-stat-num"><span data-count="48">0</span>h</div>
+        <div class="hero-v2-stat-label">Tiempo de respuesta</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-v2-visual">
+    <span class="hero-v2-corner-ast" aria-hidden="true">✳</span>
+    <div class="hero-v2-frame" id="heroCanvasWrap">
+      <canvas id="heroCanvas"></canvas>
+      <span class="hero-v2-frame-tag">RENDER 3D — EN VIVO</span>
+    </div>
+    <div class="hero-v2-badge"><span>✦</span>Empezá tu proyecto</div>
+    <div class="hero-v2-pill">
+      <div class="hero-v2-pill-icon"></div>
+      <div>
+        <div class="hero-v2-pill-num"><span data-count="210" data-suffix="%">0</span></div>
+        <div class="hero-v2-pill-label">Alcance promedio</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="module" src="assets/hero-computer.js"></script>
+
+<div class="marquee-wrap"><div class="marquee-inner">
+  <span class="marquee-item">Marketing Digital</span><span class="marquee-item">Gestión de Redes</span><span class="marquee-item">Diseño Gráfico</span><span class="marquee-item">Diseño 3D</span><span class="marquee-item">Estrategia de Marca</span><span class="marquee-item">Contenido Creativo</span><span class="marquee-item">Tráfico Pago</span>
+  <span class="marquee-item">Marketing Digital</span><span class="marquee-item">Gestión de Redes</span><span class="marquee-item">Diseño Gráfico</span><span class="marquee-item">Diseño 3D</span><span class="marquee-item">Estrategia de Marca</span><span class="marquee-item">Contenido Creativo</span><span class="marquee-item">Tráfico Pago</span>
+</div></div>
+
+<section class="feature-block reveal">
+  <span class="feature-block-eyebrow"><span class="feature-block-dot"></span>Nuevo en Flow</span>
+  <div class="feature-block-row">
+    <span class="feature-ast" aria-hidden="true">✳</span>
+    <h2 class="feature-block-title">
+      <span class="lr-wrap"><span class="lr-inner">DISEÑO</span></span><br>
+      <span class="lr-wrap"><span class="lr-inner"><span class="hl-orange">3D</span><span class="hl-lime">.</span></span></span>
+    </h2>
+    <p class="feature-block-desc">Sumamos render y diseño tridimensional a la propuesta: piezas, packaging y stands que se ven reales antes de producirse. La misma pieza, girada desde todos los ángulos.</p>
+  </div>
+</section>
+
+<div class="stat-dash reveal">
+  <div class="stat-dash-line"></div>
+  <div class="stat-dash-item">
+    <div class="stat-dash-label">Marcas activas</div>
+    <div class="stat-dash-num"><span data-count="40" data-suffix="+">0</span></div>
+  </div>
+  <div class="stat-dash-center">⌁</div>
+  <div class="stat-dash-item align-right">
+    <div class="stat-dash-label">Proyectos entregados</div>
+    <div class="stat-dash-num"><span data-count="120" data-suffix="+">0</span></div>
+  </div>
+</div>
+
+<section class="why-section">
+  <div class="why-grid">
+    <div class="why-visual reveal">
+      <div class="liquid-frame" style="width:100%; height:100%; border-radius:inherit;" data-reveal-src="https://picsum.photos/seed/flow-why-after/700/900">
+        <img class="liquid-base" src="https://picsum.photos/seed/flow-why/700/900" alt="Equipo de Agencia Flow en una sesión de estrategia">
+        <canvas class="liquid-canvas" aria-hidden="true"></canvas>
+        <span class="liquid-hint">Mové el mouse ✦</span>
+      </div>
+      <div class="why-visual-tag">+10 años de experiencia combinada</div>
+      <span class="why-visual-ast" aria-hidden="true">✳</span>
+    </div>
+    <div class="why-copy reveal">
+      <span class="section-eyebrow">Por qué Flow</span>
+      <h2 class="section-title"><span class="lr-wrap"><span class="lr-inner">Estrategia primero, piezas después</span></span></h2>
+      <p class="section-note" data-word-reveal style="margin-top:16px;">No vendemos posteos sueltos. Cada pieza responde a un objetivo medible y a un calendario que vos aprobás antes de que salga a producción.</p>
+      <div class="why-list">
+        <div>
+          <div class="why-item-head"><span class="why-item-label">Estrategia basada en datos</span><span class="why-item-pct">92%</span></div>
+          <div class="progress-track" style="--pct:92%"><div class="progress-fill"></div></div>
+        </div>
+        <div>
+          <div class="why-item-head"><span class="why-item-label">Identidad visual consistente</span><span class="why-item-pct">96%</span></div>
+          <div class="progress-track" style="--pct:96%"><div class="progress-fill"></div></div>
+        </div>
+        <div>
+          <div class="why-item-head"><span class="why-item-label">Comunicación clara y a tiempo</span><span class="why-item-pct">100%</span></div>
+          <div class="progress-track" style="--pct:100%"><div class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div class="icon-strip">
+        <div class="icon-chip"><span class="icon-chip-dot">M</span><span class="icon-chip-label">Meta Ads</span></div>
+        <div class="icon-chip"><span class="icon-chip-dot">G</span><span class="icon-chip-label">Google Ads</span></div>
+        <div class="icon-chip"><span class="icon-chip-dot">IG</span><span class="icon-chip-label">Instagram</span></div>
+        <div class="icon-chip"><span class="icon-chip-dot">TT</span><span class="icon-chip-label">TikTok</span></div>
+        <div class="icon-chip"><span class="icon-chip-dot">Dz</span><span class="icon-chip-label">Diseño</span></div>
+        <div class="icon-chip"><span class="icon-chip-dot">Rp</span><span class="icon-chip-label">Reportes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee-wrap alt"><div class="marquee-inner">
+  <span class="marquee-item">Pymes</span><span class="marquee-item">Marcas en crecimiento</span><span class="marquee-item">Toda Latinoamérica</span><span class="marquee-item">100% remoto</span>
+  <span class="marquee-item">Pymes</span><span class="marquee-item">Marcas en crecimiento</span><span class="marquee-item">Toda Latinoamérica</span><span class="marquee-item">100% remoto</span>
+</div></div>
+
+<section class="section">
+  <div class="section-head reveal">
+    <div>
+      <span class="section-eyebrow">Qué hacemos</span>
+      <h2 class="section-title"><span class="lr-wrap"><span class="lr-inner">Todo lo que tu marca necesita, en un solo lugar</span></span></h2>
+    </div>
+    <p class="section-note">De la estrategia a la ejecución. Elegí un servicio suelto o un plan integral.</p>
+  </div>
+
+  <div class="preview-grid reveal">
+    <a href="servicios.html" class="preview-card wide">
+      <div>
+        <div class="preview-card-img"><img src="https://picsum.photos/seed/flow-services/700/700" alt="Detalle de piezas de diseño gráfico"></div>
+        <span class="preview-eyebrow">01 — 06 Servicios</span>
+        <h3 class="preview-title">Servicios</h3>
+        <p class="preview-desc">Marketing digital, redes, diseño gráfico, marca, contenido y tráfico pago. Todo el detalle de cómo trabajamos cada frente.</p>
+      </div>
+      <span class="preview-arrow">VER SERVICIOS →</span>
+    </a>
+    <a href="precios.html" class="preview-card">
+      <div>
+        <div class="preview-card-img"><img src="https://picsum.photos/seed/flow-precios/500/400" alt="Planeamiento de presupuesto"></div>
+        <span class="preview-eyebrow">3 planes</span>
+        <h3 class="preview-title">Precios</h3>
+        <p class="preview-desc">Planes claros, sin letra chica.</p>
+      </div>
+      <span class="preview-arrow">VER PLANES →</span>
+    </a>
+    <a href="resultados.html" class="preview-card">
+      <div>
+        <div class="preview-card-img"><img src="https://picsum.photos/seed/flow-resultados/500/400" alt="Métricas y resultados de campañas"></div>
+        <span class="preview-eyebrow">Métricas reales</span>
+        <h3 class="preview-title">Resultados</h3>
+        <p class="preview-desc">Números de campañas anteriores.</p>
+      </div>
+      <span class="preview-arrow">VER NÚMEROS →</span>
+    </a>
+  </div>
+
+  <div class="small-grid reveal">
+    <a href="procesos.html" class="preview-card">
+      <div>
+        <span class="preview-eyebrow">6 pasos</span>
+        <h3 class="preview-title">Proceso</h3>
+        <p class="preview-desc">Cómo es trabajar con nosotros, de punta a punta.</p>
+      </div>
+      <span class="preview-arrow">VER PROCESO →</span>
+    </a>
+    <a href="soporte.html" class="preview-card">
+      <div>
+        <span class="preview-eyebrow">Estamos para ayudarte</span>
+        <h3 class="preview-title">Soporte</h3>
+        <p class="preview-desc">Canales de contacto y horarios de atención.</p>
+      </div>
+      <span class="preview-arrow">CONTACTAR →</span>
+    </a>
+  </div>
+</section>
+
+<div class="page-footer-cta reveal">
+  <h2 class="cta-title-sm">
+    <span class="lr-wrap"><span class="lr-inner">¿ARRANCAMOS</span></span><br>
+    <span class="lr-wrap"><span class="lr-inner"><em>TU PROYECTO?</em></span></span>
+  </h2>
+  <a href="#" class="cta-btn" data-open-modal="1">ESCRIBINOS →</a>
+  <p class="cta-meta">Respondemos en menos de 48hs · Lun a Vie</p>
+</div>
+
+<footer>
+  <div class="footer-logo">FLOW<span class="dot">.</span></div>
+  <div class="footer-links">
+    <a href="servicios.html">Servicios</a>
+    <a href="faq.html">FAQ</a>
+    <a href="soporte.html">Soporte</a>
+  </div>
+  <div class="footer-copy">© 2026 AGENCIA FLOW</div>
+</footer>
+
+<a href="https://wa.me/5491100000000" class="float-wa" aria-label="Escribinos por WhatsApp" target="_blank" rel="noopener">✆</a>
+
+<script src="assets/main.js"></script>
+<script src="assets/effects.js"></script>
+</body>
+</html>
